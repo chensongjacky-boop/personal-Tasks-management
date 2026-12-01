@@ -31,7 +31,7 @@ def opts(*names):
 DAY = {"date_formatter": "yyyy/MM/dd", "auto_fill": False}
 DAY_TIME = {"date_formatter": "yyyy/MM/dd HH:mm", "auto_fill": False}
 INT = {"formatter": "0"}
-PCT = {"formatter": "0%"}
+PCT = {"formatter": "%"}
 
 STATUS = opts("未开始", "进行中", "受阻", "已完成", "待复习", "已放弃")
 SOURCE = opts("滴答清单", "项目资料", "手动")
