@@ -1,0 +1,29 @@
+name: 滴答清单同步到飞书
+
+on:
+  schedule:
+    # 北京时间每天 07:47 和 19:47（GitHub 用 UTC 时间）
+    - cron: "47 23 * * *"
+    - cron: "47 11 * * *"
+  workflow_dispatch: {}   # 允许在 GitHub 网页上手动点“Run workflow”
+
+concurrency:
+  group: dida-sync      # 同一时间只跑一个，避免并发写同一张表
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 同步
+        env:
+          FEISHU_APP_TOKEN: ${{ secrets.FEISHU_APP_TOKEN }}
+          FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID }}
+          FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
+          DIDA_TOKEN: ${{ secrets.DIDA_TOKEN }}
+        run: python3 scripts/dida_sync.py
